@@ -57,7 +57,7 @@ const A=(x1,y1,x2,y2)=>h+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" str
 const L=(x1,y1,x2,y2,c='#fff',w=2.5,d='')=>h+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" ${d?`stroke-dasharray="${d}"`:''}/>`;
 const EL=new Set([9,10,11,17,18,19,25,26,27,28,33,34,35,36,41,42,43,44,45,46,47,48,49,50]);
 const bolt=(cx,cy,k=1)=>`<g transform="translate(${cx} ${cy}) scale(${k}) translate(${-cx} ${-cy})"><circle cx="${cx}" cy="${cy}" r="14" fill="#fff6bf" stroke="#f59e0b" stroke-width="2.5"/><path d="M${cx+3},${cy-9} L${cx-6},${cy+2} H${cx-1} L${cx-3},${cy+9} L${cx+6},${cy-2} H${cx+1} Z" fill="#f59e0b" stroke="#b45309" stroke-width="1" stroke-linejoin="round"/></g>`;
-const P=(x,y,w,hh,f,t,sz=16,tc='#1f2937')=>{const n=String(t).replace(/\D/g,'');const el=EL.has(+n);h+=`<g class="pt" data-n="${n}" data-ty="${f==='#ffb703'?'x':f==='#2f6bff'?'d':'s'}"${el?' data-e="1"':''} tabindex="0" role="button">`;R(x,y,w,hh,f,'#fff',5);if(sz===24)sz=36;T(x+w/2,y+hh/2+sz/3,t,sz,'700',tc);h+='</g>';};
+const P=(x,y,w,hh,f,t,sz=16,tc='#1f2937',raw=0)=>{const o=+String(t).replace(/\D/g,'');const el=!raw&&EL.has(o);const n=String(!raw&&o>=31?o+1:o);t=String(t).replace(/\d+/,n);h+=`<g class="pt" data-n="${n}" data-ty="${f==='#ffb703'?'x':f==='#2f6bff'?'d':'s'}"${el?' data-e="1"':''} tabindex="0" role="button">`;R(x,y,w,hh,f,'#fff',5);if(sz===24)sz=36;T(x+w/2,y+hh/2+sz/3,t,sz,'700',tc);h+='</g>';};
 const post=(x,y)=>h+=`<circle cx="${x}" cy="${y}" r="15" fill="#fff6bf" stroke="#f59e0b" stroke-width="2.5"/><circle cx="${x}" cy="${y}" r="6" fill="#f59e0b"/>`;
 const pine=(x,y,s=1)=>h+=`<g transform="translate(${x},${y}) scale(${s})"><rect x="-4" y="0" width="8" height="14" fill="#8b5a2b"/><polygon points="0,-40 -17,-12 17,-12" fill="#15803d"/><polygon points="0,-26 -22,6 22,6" fill="#22a447"/></g>`;
 
@@ -94,7 +94,7 @@ for(let i=0;i<5;i++){const y=192+i*75;for(let c=0;c<2;c++){const x=497+dx1+c*110
  if(i<4){const n=(c===1?25:33)+i;if(i===0)P(x,y,110,73,'#2f6bff','♿ '+n,30,'#fff');else P(x,y,110,73,'#4cc9f0',String(n),24);}
  else P(x,y,110,73,'#9be564',String(c===1?29:37),24);}}
 P(497+dx1,567,110,73,'#9be564','38',24);P(607+dx1,567,110,73,'#9be564','30',24);
-R(497+dx1,720,220,75,'#e63946','#fff',5);TW(607+dx1,764,S.wcl,lang==='en'?18:22);
+R(497+dx1,720,110,75,'#e63946','#fff',5);TW(552+dx1,753,S.wcb[0],lang==='en'?17:19);TW(552+dx1,777,S.wcb[1],lang==='en'?13:15);P(607+dx1,720,110,75,'#ff8fab','31',24,'#1f2937',1);
 for(let k=1;k<3;k++){const y=720+k*77;P(497+dx1+110,y,110,75,'#ff8fab',String(30+k),24);P(497+dx1,y,110,75,'#ff8fab',String(38+k),24);}
 post(607+dx1,267);post(607+dx1,417);
 // right block
